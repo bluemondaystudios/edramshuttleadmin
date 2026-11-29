@@ -48,16 +48,16 @@ let failPage = null;
   // ---- Seed: one tax year (2026/27) plus some of the year before ----
   const cust = call('POST', '/rest/v1/customers?select=*', { name: 'Mokoena Family', phone: '082 000 0000' });
   const school = call('POST', '/rest/v1/customers?select=*', { name: 'Pretoria Girls High', contact_person: 'Mrs Dlamini' });
-  const van = call('POST', '/rest/v1/vehicles?select=*', { label: '15 Seater Shuttle', registration_plate: 'AB 12 CD GP', seats: 15 });
+  const shuttle = call('POST', '/rest/v1/vehicles?select=*', { label: '15 Seater Shuttle', registration_plate: 'AB 12 CD GP', seats: 15 });
   call('PATCH', '/rest/v1/business_settings?id=eq.1&select=*', { bank_name: 'Example Bank', account_name: 'EDRAM', account_no: '1234567890', branch_code: '250655', account_type: 'Cheque' });
   const invoice = (customer, issueDate, lines) => {
     const inv = call('POST', '/rest/v1/invoices?select=*', { customer_id: customer.id });
     lines.forEach((l, i) => call('POST', '/rest/v1/invoice_lines?select=*', { invoice_id: inv.id, position: i + 1, ...l }));
     return call('POST', '/rest/v1/rpc/issue_invoice', { p_invoice_id: inv.id, p_issue_date: issueDate });
   };
-  const i1 = invoice(cust, '2026-01-15', [{ description: 'Airport transfer – O.R. Tambo', quantity: 1, unit_price_cents: 85000, vehicle_id: van.id }]); // last year
+  const i1 = invoice(cust, '2026-01-15', [{ description: 'Airport transfer – O.R. Tambo', quantity: 1, unit_price_cents: 85000, vehicle_id: shuttle.id }]); // last year
   const i2 = invoice(school, '2026-06-01', [{ description: 'School transport (monthly)', quantity: 1, unit_price_cents: 450000 }]);
-  const i3 = invoice(cust, '2026-11-20', [{ description: 'Funeral shuttle', quantity: 1, unit_price_cents: 500000, vehicle_id: van.id }]);
+  const i3 = invoice(cust, '2026-11-20', [{ description: 'Funeral shuttle', quantity: 1, unit_price_cents: 500000, vehicle_id: shuttle.id }]);
   const i4 = invoice(cust, '2026-08-08', [{ description: 'Local trip', quantity: 2, unit_price_cents: 30000 }]);
   call('POST', '/rest/v1/rpc/void_invoice', { p_invoice_id: i4.id, p_reason: 'Duplicate booking' });
   call('POST', '/rest/v1/payments?select=*', { invoice_id: i1.id, paid_on: '2026-03-05', amount_cents: 85000, method: 'eft' }); // received this year
@@ -73,9 +73,9 @@ let failPage = null;
     }
     return row;
   };
-  expense({ spent_on: '2026-03-02', amount_cents: 120050, category: 'fuel', vehicle_id: van.id, supplier: 'Engen, Gezina', payment_method: 'card' }, true);
+  expense({ spent_on: '2026-03-02', amount_cents: 120050, category: 'fuel', vehicle_id: shuttle.id, supplier: 'Engen, Gezina', payment_method: 'card' }, true);
   expense({ spent_on: '2026-07-15', amount_cents: 9900, category: 'tolls', supplier: 'SANRAL', payment_method: 'cash' }, false);
-  expense({ spent_on: '2026-11-01', amount_cents: 350000, category: 'tyres', vehicle_id: van.id, supplier: 'Tiger Wheel & Tyre', payment_method: 'card' }, true);
+  expense({ spent_on: '2026-11-01', amount_cents: 350000, category: 'tyres', vehicle_id: shuttle.id, supplier: 'Tiger Wheel & Tyre', payment_method: 'card' }, true);
   expense({ spent_on: '2026-10-10', amount_cents: 5000, category: 'parking', supplier: 'Menlyn', payment_method: 'cash' }, 'missing');
   const deleted = expense({ spent_on: '2026-09-09', amount_cents: 77700, category: 'other', supplier: 'Typo', payment_method: 'cash' }, false);
   call('PATCH', `/rest/v1/expenses?id=eq.${deleted.id}&select=*`, { deleted_at: new Date().toISOString() });

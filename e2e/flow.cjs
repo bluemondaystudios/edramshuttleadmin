@@ -101,7 +101,7 @@ let failPage = null;
   await page.click('button:has-text("Pick")');
   await shot('presets');
   await page.click('dialog[open] >> text=Airport transfer – O.R. Tambo');
-  await page.selectOption('#l0-veh', { label: '7 Seater Van #1' });
+  await page.selectOption('#l0-veh', { label: '7 Seater #1' });
   await page.fill('#l0-qty', '2');
   await page.fill('#l0-price', '850');
   await page.click('text=Add line');
