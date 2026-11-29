@@ -141,8 +141,8 @@ export const STANDARD_FLEET: VehicleInput[] = [
   { label: '5 Seater SUV #1', seats: 5, registration_plate: null, active: true },
   { label: '5 Seater SUV #2', seats: 5, registration_plate: null, active: true },
   { label: '5 Seater SUV #3', seats: 5, registration_plate: null, active: true },
-  { label: '7 Seater Van #1', seats: 7, registration_plate: null, active: true },
-  { label: '7 Seater Van #2', seats: 7, registration_plate: null, active: true },
+  { label: '7 Seater #1', seats: 7, registration_plate: null, active: true },
+  { label: '7 Seater #2', seats: 7, registration_plate: null, active: true },
   { label: '15 Seater Shuttle', seats: 15, registration_plate: null, active: true },
   { label: '22 Seater Coach', seats: 22, registration_plate: null, active: true },
 ];
