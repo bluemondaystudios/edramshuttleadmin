@@ -9,7 +9,7 @@ export const sampleSettings: BusinessSettings = {
   registration_no: null,
   income_tax_no: null,
   address: '299 12th Avenue, Lenora, Gezina, Pretoria',
-  phone: '081 215 3162',
+  phone: '065 783 5655',
   email: 'bookings@edramshuttle.co.za',
   bank_name: 'Example Bank',
   account_name: 'EDRAM Shuttle and Tours',

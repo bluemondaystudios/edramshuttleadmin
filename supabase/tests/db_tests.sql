@@ -46,6 +46,10 @@ select pg_temp.expect_error($q$ insert into invoices (customer_id, status, seq, 
 -- Issue invoice 1
 select number, issue_date = current_date as today, due_date - issue_date as terms_days, seller_snapshot->>'address' as seller_address
 from issue_invoice('10000000-0000-0000-0000-000000000001');
+do $$ begin
+  assert (select seller_snapshot->>'phone' from invoices where id = '10000000-0000-0000-0000-000000000001') = '065 783 5655', 'issued invoice should carry the official number';
+  raise notice 'ok, issued invoice carries the official number 065 783 5655';
+end $$;
 
 -- Issued invoices are frozen
 select pg_temp.expect_error($q$ update invoices set notes = 'changed' where id = '10000000-0000-0000-0000-000000000001' $q$, 'cannot be changed');

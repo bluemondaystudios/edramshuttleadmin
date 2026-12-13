@@ -70,7 +70,7 @@ describe('invoiceTotals', () => {
 describe('address blocks', () => {
   it('seller block shows the entity when there is no registration number', () => {
     expect(sellerLines(sampleSettings)).toEqual([
-      'EDRAM Shuttle and Tours', 'Sole proprietor', '299 12th Avenue', 'Lenora', 'Gezina', 'Pretoria', '081 215 3162', 'bookings@edramshuttle.co.za',
+      'EDRAM Shuttle and Tours', 'Sole proprietor', '299 12th Avenue', 'Lenora', 'Gezina', 'Pretoria', '065 783 5655', 'bookings@edramshuttle.co.za',
     ]);
     expect(sellerLines({ ...sampleSettings, entity_type: 'pty_ltd', legal_name: 'EDRAM Holdings (Pty) Ltd', registration_no: '2020/123456/07' }).slice(0, 3)).toEqual([
       'EDRAM Shuttle and Tours', 'EDRAM Holdings (Pty) Ltd', 'Reg. no. 2020/123456/07',

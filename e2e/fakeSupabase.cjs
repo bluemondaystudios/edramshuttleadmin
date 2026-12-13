@@ -10,7 +10,7 @@ function createFakeSupabase({ today }) {
   const db = {
     business_settings: [{
       id: 1, trading_name: 'EDRAM Shuttle and Tours', legal_name: null, entity_type: null, registration_no: null, income_tax_no: null,
-      address: '299 12th Avenue, Lenora, Gezina, Pretoria', phone: '081 215 3162', email: 'bookings@edramshuttle.co.za',
+      address: '299 12th Avenue, Lenora, Gezina, Pretoria', phone: '065 783 5655', email: 'bookings@edramshuttle.co.za',
       bank_name: null, account_name: null, account_no: null, branch_code: null, account_type: null, invoice_prefix: 'EDR-',
       payment_terms_days: 7, invoice_footer: 'Reliable • Safe • On-Time • Professional', financial_year_start_month: 3, last_backup_at: null, updated_at: '2026-01-01T00:00:00Z',
     }],
