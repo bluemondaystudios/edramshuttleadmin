@@ -12,7 +12,7 @@ Handoff document for building **EDRAM Admin**, the internal records and invoicin
 - **Fleet:** 5-seater SUV ×3, 7-seater van ×2, 15-seater shuttle ×1, 22-seater coach ×1.
 - **Founder and main user:** Edward Ramotholo, who works mostly from his phone.
 - **Developer:** the person handing you this file (GitHub org `bluemondaystudios`). They're the second user of the system.
-- **Contact details:** 299 12th Avenue, Lenora, Gezina, Pretoria · 081 215 3162 · bookings@edramshuttle.co.za
+- **Contact details:** 299 12th Avenue, Lenora, Gezina, Pretoria · 065 783 5655 · bookings@edramshuttle.co.za
 - **Public website:** https://edramshuttle.co.za, from repo `bluemondaystudios/git-practice`, a static site on GitHub Pages (see section 19).
 
 ## 2. The problem and the goals
@@ -306,7 +306,7 @@ The developer does steps 1–3 and 5–6, which need their accounts. The buildin
 2. **GitHub:** create the public repo `bluemondaystudios/edramshuttleadmin` and add this file as `CLAUDE.md`. Settings → Pages → Source: **GitHub Actions**.
 3. **DNS:** add a **CNAME record**: host `admin`, value `bluemondaystudios.github.io`. Then in the repo, Settings → Pages → Custom domain: `admin.edramshuttle.co.za`. With Actions deployments, the custom domain comes from this setting, not a CNAME file. Tick **Enforce HTTPS** once the certificate is issued.
 4. **Database:**
-   - Apply `supabase/migrations/0001_init.sql`, then `0002_grants.sql`, through the SQL editor, or with `supabase db push` if a Supabase access token is available.
+   - Apply `supabase/migrations/0001_init.sql`, then `0002_grants.sql`, then `0003_official_phone.sql` (and any later ones, in order), through the SQL editor, or with `supabase db push` if a Supabase access token is available.
    - `0002_grants.sql` exists because newer Supabase projects no longer open tables to signed-in users automatically (the app gets "permission denied for table/view …" without it). It grants exactly what the app needs to `authenticated`, and nothing to `anon`; RLS still limits rows to team members. Add grants for any new table or view in later migrations.
    - Then run, with the two real user ids:
      ```sql
@@ -359,7 +359,7 @@ The developer does steps 1–3 and 5–6, which need their accounts. The buildin
 
 - A static one-page site served by GitHub Pages at `edramshuttle.co.za` (`index.html`, `css/styles.css`, `js/main.js`, `assets/`).
 - Sections: Fleet, Services, Funerals, Quotes, Why Us, Contact, with a Google map.
-- The site shows **no prices**: "Get a quote" links pre-fill a form that opens WhatsApp to 081 215 3162.
+- The site shows **no prices**: "Get a quote" links pre-fill a form that opens WhatsApp to 065 783 5655.
 - The funeral section uses a calmer visual language: Cormorant Garamond serif headings, with stone (`#e9e6e0`) and sage (`#a3b99d`) tones.
 - **Task for whoever has that repo:** add `admin/index.html` to the website, redirecting to `https://admin.edramshuttle.co.za/`. Use `<meta http-equiv="refresh" content="0; url=…">`, `location.replace(…)`, a visible fallback link, and `<meta name="robots" content="noindex">`. That makes `edramshuttle.co.za/admin` work.
 
